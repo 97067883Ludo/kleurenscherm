@@ -10,7 +10,10 @@ function handleUpdate(index: number, event: any) {
   if (newColor) {
     colorStore.updateColor(index, newColor);
   }
+  console.log(colorStore.selectedColors)
 }
+
+colorStore.nextWinnerIndex = 0;
 </script>
 
 <template>

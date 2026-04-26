@@ -1,4 +1,5 @@
-<script setup>
+<script setup lang="ts">
+import { ref } from 'vue';
 
 const props = defineProps({
   color: {
@@ -7,16 +8,22 @@ const props = defineProps({
   }
 });
 
+const color = ref('#42b883');
+
+if (props.color) {
+  color.value = props.color;
+}
+
 </script>
 
 <template>
   <div class="picker-container">
     <label for="colorPicker">Select Color:</label>
     <input 
-      @change="$emit('onChange', props.color)"
+      @change="$emit('onChange', color)"
       type="color"
       id="colorPicker"
-      v-model="props.color"
+      v-model="color"
     />
   </div>
 </template>

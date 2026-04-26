@@ -1,27 +1,33 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import Cookies from 'js-cookie';
 
-export const useColorStore = defineStore('colors', () => {
-  // State
-  const selectedColors = ref<string[]>([]);
+export const useColorStore = defineStore('colors', {
+  // 1. State: The data (old school data() style)
+  state: () => ({
+    selectedColors: [] as string[],
+    nextWinnerIndex: 0
+  }),
 
-  // Actions
-  function addColor(hex: string = '#42b883') {
-    selectedColors.value.push(hex);
-  }
+  // 2. Actions: Methods to change the state
+  actions: {
+    addColor(hex: string = '#42b883') {
+      this.selectedColors.push(hex);
+    },
+    removeColor(index: number) {
+      this.selectedColors.splice(index, 1);
+    },
+    updateColor(index: number, newColor: string) {
+      this.selectedColors[index] = newColor;
+    },
+    incrementWinner() {
+      // Loop back to 0 if we reach the end of the list
+      this.nextWinnerIndex = (this.nextWinnerIndex + 1) % this.selectedColors.length;
+    },
+  },
 
-  function removeColor(index: number) {
-    selectedColors.value.splice(index, 1);
-  }
-
-  function updateColor(index: number, newColor: string) {
-    selectedColors.value[index] = newColor;
-  }
-
-  return { 
-    selectedColors, 
-    addColor, 
-    removeColor, 
-    updateColor 
-  };
+  // 3. Persistence: The cookie-based config
+  persist: {
+    key: 'sdfsdfsdf', // Your specific key
+    storage: localStorage,
+  },
 });
